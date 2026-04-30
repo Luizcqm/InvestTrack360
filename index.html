@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>InvestTrack360</title>
+</head>
+<body>
+  <h1>Bem-vindo ao InvestTrack360</h1>
+
+  <!-- Botões de login/logout -->
+  <button onclick="loginWithGoogle()">Entrar com Google</button>
+  <button onclick="logout()">Sair</button>
+
+  <script type="module">
+    import { initApp } from "./src/init.js";
+    import { loginWithGoogle, logout } from "./src/auth.js";
+    import { checkShareMode } from "./src/share.js";
+
+    // Inicializa o app
+    initApp();
+
+    // Ativa modo compartilhamento se houver token na URL
+    checkShareMode();
+
+    // Disponibiliza funções no escopo global (para os botões funcionarem)
+    window.loginWithGoogle = loginWithGoogle;
+    window.logout = logout;
+  </script>
+</body>
+</html>
